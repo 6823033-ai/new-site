@@ -1,0 +1,60 @@
+/* Subtle floating game silhouettes behind the page content. */
+.ambient-art {
+  position:fixed;
+  inset:70px 0 0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  user-select:none;
+}
+.ambient-icon {
+  position:absolute;
+  width:clamp(38px,5.5vw,72px);
+  height:auto;
+  opacity:.075;
+  filter:drop-shadow(0 0 12px currentColor);
+  animation:ambient-float 8s ease-in-out infinite alternate;
+}
+.ambient-icon:nth-child(1) {
+  top:13%;
+  left:8%;
+  animation-delay:-2.7s;
+  transform-origin:center;
+}
+.ambient-icon:nth-child(2) {
+  top:29%;
+  right:9%;
+  animation-delay:-1.2s;
+}
+.ambient-icon:nth-child(3) {
+  top:56%;
+  left:16%;
+  animation-delay:-4.4s;
+}
+.ambient-icon:nth-child(4) {
+  top:72%;
+  right:19%;
+  animation-delay:-3.1s;
+}
+.ambient-icon:nth-child(5) {
+  top:39%;
+  left:48%;
+  animation-delay:-5.5s;
+}
+.ambient-icon:nth-child(6) {
+  top:84%;
+  left:73%;
+  animation-delay:-.8s;
+}
+@keyframes ambient-float {
+  from {
+    transform:translate3d(0,-7px,0) rotate(-4deg);
+  }
+  to {
+    transform:translate3d(0,7px,0) rotate(4deg);
+  }
+}
+main,footer {
+  position:relative;
+  z-index:1;
+}
