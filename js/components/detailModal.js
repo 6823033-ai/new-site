@@ -5,6 +5,7 @@ import { isSaved, removeSavedItem, saveItem } from "./savedItems.js";
 
 let backdrop, modal, content, closeButton, previousFocus, isOpen = false, onStateChange = () => {};
 let activeItem = null;
+let globalListenersInstalled = false;
 const TABS = ["market", "trading", "investment", "lore"];
 const getFocusable = () => [...modal.querySelectorAll('button:not([disabled]),a[href]')];
 
@@ -125,9 +126,12 @@ export function initDetailModal(onChange = () => {}) {
       : (current + (event.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length;
     selectTab(TABS[next], true);
   });
-  document.addEventListener("keydown", handleKeydown);
-  window.addEventListener("saved-items:change", syncSaveButton);
-  window.addEventListener("market-viewer:language", syncSaveButton);
+  if (!globalListenersInstalled) {
+    document.addEventListener("keydown", handleKeydown);
+    window.addEventListener("saved-items:change", syncSaveButton);
+    window.addEventListener("market-viewer:language", syncSaveButton);
+    globalListenersInstalled = true;
+  }
 }
 export function openModal(item, trigger) {
   activeItem = { ...item, game: item.game || document.body.dataset.game || "cs" };

@@ -1,0 +1,139 @@
+@media(max-width:1000px) {
+  .item-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .carousel-track {
+    --visible:3;
+  }
+  .carousel-track>.item-card {
+    flex-basis:calc((100% - 24px)/3);
+  }
+}
+@media(max-width:700px) {
+  .site-header {
+    height:62px;
+    padding:0 14px;
+    gap:9px;
+  }
+  .menu-toggle {
+    display:block;
+    order:3;
+    width:36px;
+    height:34px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#222;
+    color:white;
+  }
+  .header-search {
+    width:min(35vw,160px);
+    padding:7px;
+  }
+  .site-header nav {
+    display:none;
+    position:absolute;
+    top:61px;
+    left:0;
+    right:0;
+    padding:10px 18px;
+    background:#171712;
+    flex-direction:column;
+    gap:0;
+  }
+  .site-header nav.open {
+    display:flex;
+  }
+  .site-header nav a {
+    padding:12px 0;
+    border-bottom:1px solid #fff1;
+  }
+  .hero {
+    min-height:560px;
+    padding:45px 14px 28px;
+  }
+  .hero-copy {
+    margin-bottom:32px;
+  }
+  .hero h1 {
+    font-size:clamp(38px,10vw,54px);
+  }
+  .carousel-track {
+    --visible:2;
+    --gap:9px;
+  }
+  .carousel-track>.item-card {
+    flex-basis:calc((100% - 9px)/2);
+  }
+  .carousel-track .item-art {
+    height:112px;
+  }
+  .carousel-track .item-details {
+    padding:8px;
+  }
+  .carousel-track .item-details h3 {
+    font-size:10px;
+    min-height:28px;
+  }
+  .carousel-track .item-meta {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:3px;
+  }
+  .catalog {
+    padding:50px 14px;
+  }
+  .catalog h2 {
+    font-size:25px;
+  }
+  .item-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  .item-grid .item-art {
+    height:auto;
+    aspect-ratio:4/3;
+  }
+  .footer-main {
+    grid-template-columns:1fr 1fr;
+    gap:22px 14px;
+  }
+  .footer-main>div:first-child {
+    grid-column:1/-1;
+  }
+  .modal {
+    grid-template-columns:1fr;
+    padding:24px;
+  }
+  .modal-img {
+    grid-row:auto;
+    max-height:220px;
+  }
+  .modal-content {
+    padding-top:15px;
+  }
+}
+@media(max-width:390px) {
+  .item-grid {
+    grid-template-columns:1fr;
+  }
+  .carousel-track {
+    --visible:1;
+  }
+  .carousel-track>.item-card {
+    flex-basis:100%;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+  .carousel-track.slide {
+    transition:none;
+  }
+  .item-card {
+    transition:none;
+  }
+  .skeleton-card div,.skeleton-card i {
+    animation:none;
+  }
+}

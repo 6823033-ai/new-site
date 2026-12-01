@@ -1,0 +1,111 @@
+:root {
+  color-scheme:dark;
+  --bg:#11120f;
+  --panel:#1b1b17;
+  --line:#36352e;
+  --text:#f5f2ea;
+  --muted:#aaa69c;
+  --amber:#f2a43d;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+* {
+  box-sizing:border-box;
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:78px;
+}
+body {
+  margin:0;
+  min-width:320px;
+  background:var(--bg);
+  color:var(--text);
+}
+body.locked {
+  overflow:hidden;
+}
+a {
+  color:inherit;
+  text-decoration:none;
+}
+.item-insights {
+  background:#101825;
+}
+.item-detail-tabs {
+  display:flex;
+  gap:4px;
+  padding:0 22px;
+  border-bottom:1px solid #ffffff1a;
+  background:#111b29;
+}
+.item-detail-tabs [role=tab] {
+  position:relative;
+  padding:15px 18px;
+  border:0;
+  border-bottom:2px solid transparent;
+  background:transparent;
+  color:#aab3c1;
+  font:inherit;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.item-detail-tabs [role=tab]:hover {
+  color:#fff;
+}
+.item-detail-tabs [role=tab][aria-selected=true] {
+  border-bottom-color:#f2a43d;
+  color:#fff;
+  background:#ffffff08;
+}
+.item-detail-panel {
+  padding:20px 22px;
+}
+.item-detail-panel[hidden] {
+  display:none;
+}
+.insight-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+.insight-card {
+  min-width:0;
+  min-height:78px;
+  padding:13px 14px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:7px;
+  border:1px solid #ffffff14;
+  border-radius:8px;
+  background:#182638;
+}
+.insight-card span {
+  color:#efb95c;
+  font-size:9px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-weight:800;
+}
+.insight-card strong {
+  color:#f3f6f8;
+  font-size:14px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+  font-weight:500;
+}
+.insight-card-primary {
+  background:#123347;
+  border-color:#2e7f8b;
+}
+.insight-card-primary strong {
+  font-size:20px;
+  font-weight:700;
+}
+.insight-card-wide {
+  grid-column:1/-1;
+}
+.insight-card-recommendation strong {
+  color:#ffc26d;
+}

@@ -77,14 +77,13 @@ export function initSavedItems() {
   if (document.getElementById("saved-items-panel")) return;
   const header = document.querySelector("header");
   if (!header) return;
-  const nav = header.querySelector("nav");
   toggle = document.createElement("a");
   toggle.className = "saved-items-link";
   toggle.href = "#saved-items";
   toggle.setAttribute("aria-controls", "saved-items-panel");
   toggle.setAttribute("aria-expanded", "false");
   toggle.innerHTML = `<span aria-hidden="true">♡</span><span>${escaped(translate("Saved Items"))}</span><span class="saved-items-count" data-saved-count>0</span>`;
-  if (nav && !document.body.classList.contains("news-page")) nav.append(toggle);
+  if (!document.body.classList.contains("news-page")) header.append(toggle);
   else header.insertBefore(toggle, header.querySelector(".news-market-link") || null);
   panel = document.createElement("section");
   panel.id = "saved-items-panel";

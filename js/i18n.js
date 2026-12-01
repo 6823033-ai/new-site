@@ -17,6 +17,57 @@ const dictionaries = {
     "View details for":"查看详情", "Language":"语言", "Language and currency":"语言和货币", "Open ":"打开 "
   }
 };
+Object.assign(dictionaries.MN, {
+  "All Items": "Бүх бараа",
+  Calculator: "Тооцоолуур",
+  "Browse categories": "Ангиллаар хайх",
+  "Choose an item to add it to your calculator.": "Тооцоолуурт нэмэх бараагаа сонгоно уу.",
+  Pistols: "Гар буу",
+  Cases: "Хайрцаг",
+  SMGs: "Дэд пулемёт",
+  Heavy: "Хүнд зэвсэг",
+  "Other Items": "Бусад бараа",
+  "Item categories": "Барааны ангилал",
+  "MARKET PRICE PLANNER": "ЗАХ ЗЭЭЛИЙН ҮНИЙН ТООЦООЛУУР",
+  "Price & Discount Calculator": "Үнэ ба Хөнгөлөлтийн Тооцоолуур",
+  "Choose items from the sidebar and adjust quantities to calculate your total.": "Хажуугийн цэснээс бараа сонгож, тоо ширхгийг тохируулан нийт дүнгээ тооцоолно уу.",
+  "Choose an item from the sidebar to begin.": "Эхлэхийн тулд хажуугийн цэснээс бараа сонгоно уу.",
+  "Unit Price": "Нэгж үнэ",
+  Quantity: "Тоо ширхэг",
+  "Discount %": "Хөнгөлөлт %",
+  "Original Subtotal": "Анхны дүн",
+  "Discount Amount": "Хөнгөлөлтийн дүн",
+  "Final Item Total": "Эцсийн дүн",
+  "Grand Total Summary": "Нийт нэгдсэн тооцоо",
+  "Total Quantity": "Нийт тоо ширхэг",
+  "Overall Original Price": "Нийт анхны үнэ",
+  "Overall Discount % / Amount": "Нийт хөнгөлөлтийн % / Дүн",
+  "Overall Final Price": "Төлөх эцсийн дүн",
+  "Toggle item sidebar": "Барааны хажуугийн цэсийг нээх/хаах",
+  "No items available.": "Бараа алга.",
+  "No matching items.": "Тохирох бараа олдсонгүй.",
+  "matching items": "тохирох бараа",
+  "showing first": "эхнийхийг харуулж байна",
+  "SEARCH RESULTS": "ХАЙЛТЫН ҮР ДҮН",
+  "Matching items for": "Хайлтад тохирох бараа:",
+  "Unable to load items.": "Бараа ачаалж чадсангүй.",
+  "Could not load the item list:": "Барааны жагсаалтыг ачаалж чадсангүй:",
+  "ABOUT THE PROJECT": "ТӨСЛИЙН ТУХАЙ",
+  "About": "Тухай",
+  "A closer look at the CS2 & Dota 2 Market Viewer.": "CS2 болон Dota 2 зах зээлийн тоймтой дэлгэрэнгүй танилцана уу.",
+  "Project Overview": "Төслийн тухай",
+  "The CS2 & Dota 2 Market Viewer helps players browse items, check market prices, and calculate discounts in one place.": "CS2 болон Dota 2 Market Viewer нь тоглогчдод бараа үзэх, зах зээлийн үнийг шалгах, хөнгөлөлт тооцоолох боломжийг нэг дор олгоно.",
+  "Team": "Төслийн баг",
+  "Built as a student project to explore web development, interactive interfaces, and game item markets.": "Вэб хөгжүүлэлт, интерактив интерфэйс болон тоглоомын барааны зах зээлийг судлах оюутны төслийн хүрээнд бүтээв.",
+  "Role": "Үүрэг",
+  "Student developer": "Оюутан хөгжүүлэгч",
+  "Project": "Төсөл",
+  "Contact": "Холбоо барих",
+  "Location": "Байршил",
+  "Ulaanbaatar, Mongolia": "Улаанбаатар, Монгол Улс",
+  "Phone": "Утас",
+  "Email": "И-мэйл",
+  "Available on request": "Хүсэлтээр мэдээлнэ",});
 const savedItemTranslations = {
   "Saved Items": { MN: "Хадгалсан бараа", ZH: "已保存物品" },
   "Save Item": { MN: "Бараа хадгалах", ZH: "保存物品" },
@@ -195,7 +246,7 @@ export function initLanguage() {
     const picker = document.createElement("label");
     picker.className = document.body.classList.contains("news-page") ? "news-language-picker" : "language-picker";
     picker.innerHTML = '<span class="sr-only">Language and currency</span><select data-language-select aria-label="Language"><option value="MN">MN</option><option value="EN">EN</option><option value="ZH">ZH</option></select><span data-currency-label></span>';
-    const anchor = header.querySelector(".header-search, .news-market-link");
+    const anchor = header.querySelector(".header-search-control, .header-search, .news-market-link");
     header.insertBefore(picker, anchor || null);
   });
   try { const stored = localStorage.getItem(STORAGE_KEY); if (CURRENCIES[stored]) language = stored; } catch {}
