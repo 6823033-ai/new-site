@@ -1,0 +1,62 @@
+.site-header {
+  justify-content:flex-start;
+  gap:clamp(8px,1.3vw,18px);
+  padding:0 clamp(14px,3vw,44px);
+}
+.site-header>.brand {
+  flex:none;
+  white-space:nowrap;
+}
+.game-switch {
+  display:inline-flex;
+  flex:none;
+  align-items:center;
+  gap:2px;
+  padding:3px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#0d0e0c;
+}
+.game-switch a {
+  padding:7px 9px;
+  border-radius:6px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+}
+.game-switch a.active {
+  background:var(--amber);
+  color:#20170c;
+}
+.site-header .site-navigation {
+  position:static;
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:clamp(8px,1.2vw,16px);
+  padding:0;
+  background:transparent;
+  white-space:nowrap;
+}
+.site-header .site-navigation a {
+  padding:6px 0;
+  border:0;
+  color:#c7c1b5;
+  font-size:11px;
+}
+.site-header .site-navigation a:hover {
+  color:var(--amber);
+}
+.site-header .header-search {
+  flex:none;
+  width:clamp(120px,13vw,175px);
+}
+.site-header .header-search-control {
+  position:relative;
+  z-index:100;
+  flex:none;
+  width:clamp(120px,13vw,175px);
+}
+.site-header .header-search-control .header-search {
+  width:100%;
+}
